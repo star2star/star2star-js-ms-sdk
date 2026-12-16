@@ -264,7 +264,7 @@ const deleteCustomApplication = async (
         "Content-type": "application/json",
         "x-api-version": `${util.getVersion()}`
       },
-      "uri": `${MS}/applications/${app_uuid}`,
+      "uri": `${MS}/applications/${encodeURIComponent(app_uuid)}`,
       "resolveWithFullResponse": true,
       "json": true
     };   
@@ -308,7 +308,7 @@ const deleteCustomSubscription = async (
 
     const requestOptions = {
       "method": "DELETE",
-      "uri": `${MS}/customevents/${subscription_uuid}`,
+      "uri": `${MS}/customevents/${encodeURIComponent(subscription_uuid)}`,
       "headers": {
         "Authorization": `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -357,7 +357,7 @@ const deleteSubscription = async (
 
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/subscriptions/${subscription_uuid}`,
+      uri: `${MS}/subscriptions/${encodeURIComponent(subscription_uuid)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -410,7 +410,7 @@ const getCustomApplication = async (
         "Content-type": "application/json",
         "x-api-version": `${util.getVersion()}`
       },
-      "uri": `${MS}/applications/${app_uuid}`,
+      "uri": `${MS}/applications/${encodeURIComponent(app_uuid)}`,
       "json": true
     };   
     util.addRequestTrace(requestOptions, trace);
@@ -438,7 +438,7 @@ const getCustomSubscription = async (
     const MS = util.getEndpoint("pubsub");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/customevents/${subscription_uuid}`,
+      uri: `${MS}/customevents/${encodeURIComponent(subscription_uuid)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -472,7 +472,7 @@ const getSubscription = async (
 
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/subscriptions/${subscription_uuid}`,
+      uri: `${MS}/subscriptions/${encodeURIComponent(subscription_uuid)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -750,7 +750,7 @@ const listUserSubscriptions = async (
     const MS = util.getEndpoint("pubsub");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/subscriptions/${subscriptionUUID}`,
+      uri: `${MS}/subscriptions/${encodeURIComponent(subscriptionUUID)}`,
       body: body,
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -787,7 +787,7 @@ const updateSubscriptionExpiresDate = async (
     const MS = util.getEndpoint("pubsub");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/subscriptions/${subscriptionUUID}`,
+      uri: `${MS}/subscriptions/${encodeURIComponent(subscriptionUUID)}`,
       body: {
         expiration_date: expiresDate
       },

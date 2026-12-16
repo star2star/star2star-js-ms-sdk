@@ -152,7 +152,7 @@ const getAccount = async (
     const MS = util.getEndpoint("accounts");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/accounts/${accountUUID}`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -192,7 +192,7 @@ const modifyAccount = async (
     const MS = util.getEndpoint("accounts");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/accounts/${accountUUID}`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}`,
       body: body,
       resolveWithFullResponse: true,
       json: true,
@@ -248,7 +248,7 @@ const listAccountRelationships = async (
     const MS = util.getEndpoint("accounts");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/accounts/${accountUUID}/relationships`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/relationships`,
       qs: {
         expand: "accounts",
         offset: offset,
@@ -289,7 +289,7 @@ const reinstateAccount = async (
     const MS = util.getEndpoint("accounts");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/accounts/${accountUUID}/reinstate`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/reinstate`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -336,7 +336,7 @@ const suspendAccount = async (
     const MS = util.getEndpoint("accounts");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/accounts/${accountUUID}/suspend`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/suspend`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -384,7 +384,7 @@ const deleteAccount = async (
     const MS = util.getEndpoint("accounts");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/accounts/${accountUUID}`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}`,
       resolveWithFullResponse: true,
       json: true,
       headers: {
@@ -438,7 +438,7 @@ const listAccountChildren = async (
     const MS = util.getEndpoint("accounts");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/accounts/${accountUUID}/children`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/children`,
       qs: {
         offset: offset,
         limit: limit,
@@ -488,7 +488,7 @@ const listUserRootAccounts = async (
     const MS = util.getEndpoint("accounts");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/${userUUID}/root`,
+      uri: `${MS}/users/${encodeURIComponent(userUUID)}/root`,
       qs: {
         offset: offset,
         limit: limit

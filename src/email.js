@@ -107,8 +107,7 @@ const sendEmail = async (
         replyto: typeof body.to.replyto !== "undefined" ? body.to.replyto : [],
         to: typeof body.to.to !== "undefined" ? body.to.to : (Array.isArray(body.to) ? body.to : [])
       };
-      
-      console.log(newBody)
+
       requestOptions.body = newBody;
       util.addRequestTrace(requestOptions, trace);
       const response = await request(requestOptions);
@@ -182,8 +181,7 @@ const sendEmail = async (
         replyto: typeof body.to.replyto !== "undefined" ? body.to.replyto : [],
         to: typeof body.to.to !== "undefined" ? body.to.to : (Array.isArray(body.to) ? body.to : [])
       };
-      
-      console.log(newBody)
+
       requestOptions.body = newBody;
       util.addRequestTrace(requestOptions, trace);
       const response = await request(requestOptions);

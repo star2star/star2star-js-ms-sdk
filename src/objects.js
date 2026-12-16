@@ -32,7 +32,7 @@ const getByType = async (
     const MS = Util.getEndpoint("objects");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/objects?type=${dataObjectType}&load_content=${loadContent}&sort=name&offset=${offset}&limit=${limit}`,
+      uri: `${MS}/objects?type=${encodeURIComponent(dataObjectType)}&load_content=${encodeURIComponent(loadContent)}&sort=name&offset=${encodeURIComponent(offset)}&limit=${encodeURIComponent(limit)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -73,7 +73,7 @@ const getDataObjects = async (
     const MS = Util.getEndpoint("objects");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/${userUUID}/allowed-objects`,
+      uri: `${MS}/users/${encodeURIComponent(userUUID)}/allowed-objects`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -173,7 +173,7 @@ const getDataObjectByType = async (
     const MS = Util.getEndpoint("objects");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/${userUUID}/allowed-objects?type=${dataObjectType}&load_content=${loadContent}&sort=name&offset=${offset}&limit=${limit}`,
+      uri: `${MS}/users/${encodeURIComponent(userUUID)}/allowed-objects?type=${encodeURIComponent(dataObjectType)}&load_content=${encodeURIComponent(loadContent)}&sort=name&offset=${encodeURIComponent(offset)}&limit=${encodeURIComponent(limit)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -216,7 +216,7 @@ const getDataObjectByTypeAndName = async (
     const MS = Util.getEndpoint("objects");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/${userUUID}/allowed-objects?type=${dataObjectType}&load_content=${loadContent}&name=${dataObjectName}&offset=${offset}&limit=${limit}`,
+      uri: `${MS}/users/${encodeURIComponent(userUUID)}/allowed-objects?type=${encodeURIComponent(dataObjectType)}&load_content=${encodeURIComponent(loadContent)}&name=${encodeURIComponent(dataObjectName)}&offset=${encodeURIComponent(offset)}&limit=${encodeURIComponent(limit)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -248,7 +248,7 @@ const getDataObject = async (
     const MS = Util.getEndpoint("objects");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/objects/${dataObjectUUID}`,
+      uri: `${MS}/objects/${encodeURIComponent(dataObjectUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -305,7 +305,7 @@ const createUserDataObject = async (
 
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/users/${userUUID}/objects`,
+      uri: `${MS}/users/${encodeURIComponent(userUUID)}/objects`,
       body: body,
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -414,7 +414,7 @@ const createAccountDataObject = async (
 
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/accounts/${accountUUID}/objects`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/objects`,
       body: body,
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -568,7 +568,7 @@ const deleteDataObject = async (
     const ResourceGroups = require("./resourceGroups");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/objects/${dataUUID}`,
+      uri: `${MS}/objects/${encodeURIComponent(dataUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -628,7 +628,7 @@ const updateDataObject = async (
     const MS = Util.getEndpoint("objects");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/objects/${dataUUID}`,
+      uri: `${MS}/objects/${encodeURIComponent(dataUUID)}`,
       body: body,
       headers: {
         Authorization: `Bearer ${accessToken}`,

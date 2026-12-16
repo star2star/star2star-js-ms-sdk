@@ -313,10 +313,29 @@ const addRequestTrace = (requestOptions, trace = {}) => {
   }
   Logger.getInstance().debug(
     `Microservice Request ${requestOptions.method}: ${requestOptions.uri}`,
-    requestOptions.headers
+    redactHeaders(requestOptions.headers)
   );
 
   return requestOptions;
+};
+
+const SENSITIVE_HEADERS = ["authorization", "cookie", "x-api-key"];
+
+/**
+ * @description Returns a copy of request headers with credential values masked so they are safe to log
+ * @param {object} [headers={}] - request headers
+ * @returns {object} - copy of headers with sensitive values replaced
+ */
+const redactHeaders = (headers = {}) => {
+  if (typeof headers !== "object" || headers === null) {
+    return {};
+  }
+  return Object.keys(headers).reduce((acc, key) => {
+    acc[key] = SENSITIVE_HEADERS.includes(key.toLowerCase())
+      ? "[REDACTED]"
+      : headers[key];
+    return acc;
+  }, {});
 };
 
 const generateNewMetaData = (oldMetaData = {}) => {
@@ -409,7 +428,15 @@ const pendingResource = async (
     throw {
       code: 408,
       message: "request timeout",
-      details: [{ requestOptions: requestOptions }],
+      details: [
+        {
+          requestOptions: {
+            method: requestOptions.method,
+            uri: requestOptions.uri,
+            headers: redactHeaders(requestOptions.headers),
+          },
+        },
+      ],
     };
   } catch (error) {
     // a fetch on an item we are deleting should return a 404 when complete.
@@ -885,7 +912,7 @@ const arrayDiff = (oldArray = [], newArray = [], doDedupe = true) => {
  *
  * @desc Function recursively finds a target string and replaces it with a new value
  * @param {object|array|string|number|boolean} target - any data type other than undefined or null
- * @param {string} oldValue - the string to be replaced
+ * @param {string} oldValue - the string to be replaced, matched literally (not as a regular expression) at a word boundary
  * @param {string} newValue - the replacing string
  * @returns
  */
@@ -902,7 +929,8 @@ const findAndReplaceString = (target, oldValue, newValue) => {
   ) {
     return target;
   } else if (typeof target === "string") {
-    const regexp = new RegExp(`\\b${oldValue}`, "g");
+    const escapedValue = oldValue.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regexp = new RegExp(`\\b${escapedValue}`, "g");
     const replacedString = target.replace(regexp, newValue);
     if (target !== replacedString) {
       return replacedString;
@@ -1005,6 +1033,7 @@ module.exports = {
   filterResponse,
   paginate,
   addRequestTrace,
+  redactHeaders,
   generateNewMetaData,
   pendingResource,
   formatError,

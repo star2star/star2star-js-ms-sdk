@@ -167,7 +167,7 @@ const unregisterPushToken = async (
     const MS = util.getEndpoint("mobile");
     const requestOptions = {
       "method": "DELETE",
-      "uri": `${MS}/registration/${pushToken}`,
+      "uri": `${MS}/registration/${encodeURIComponent(pushToken)}`,
       "headers": {
         "Content-type": "application/json",
         "Authorization": `Bearer ${accessToken}`,

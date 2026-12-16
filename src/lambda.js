@@ -61,7 +61,7 @@ const invokeLambda = async (
     const MS = util.getEndpoint("lambda");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/actions/${lambdaName}/invoke`,
+      uri: `${MS}/actions/${encodeURIComponent(lambdaName)}/invoke`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,

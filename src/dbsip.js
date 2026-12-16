@@ -28,7 +28,7 @@ const getAccountDestinations = async (
     const MS = util.getEndpoint("dbsip");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/accounts/${accountUUID}/destinations`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/destinations`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -78,7 +78,7 @@ const getDestinationById = async (
     const MS = util.getEndpoint("dbsip");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/destinations/${destinationId}`,
+      uri: `${MS}/destinations/${encodeURIComponent(destinationId)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",

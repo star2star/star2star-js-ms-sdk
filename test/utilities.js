@@ -308,4 +308,49 @@ describe("Util", function () {
     done();
   });
 
+  it("findAndReplaceString treats oldValue as a literal string", function (done) {
+    const result = Util.findAndReplaceString("a.c abc", "a.c", "x");
+    assert.strictEqual(result, "x abc");
+    done();
+  });
+
+  it("redactHeaders masks credentials without mutating the original", function (done) {
+    const headers = {
+      Authorization: "Bearer secret",
+      cookie: "session=1",
+      "x-api-version": "v1",
+    };
+    const redacted = Util.redactHeaders(headers);
+    assert.strictEqual(redacted.Authorization, "[REDACTED]");
+    assert.strictEqual(redacted.cookie, "[REDACTED]");
+    assert.strictEqual(redacted["x-api-version"], "v1");
+    assert.strictEqual(headers.Authorization, "Bearer secret");
+    done();
+  });
+
+  it("encodes path parameters so they cannot traverse to other endpoints", async function () {
+    const originalFetch = global.fetch;
+    let requestedUrl;
+    global.fetch = async (input) => {
+      requestedUrl = input;
+      return {
+        ok: true,
+        status: 200,
+        redirected: false,
+        headers: { get: () => "application/json" },
+        json: async () => ({ items: [] }),
+        text: async () => "",
+      };
+    };
+    try {
+      await s2sMS.Providers.getProviderUserProfiles("token", "../../accounts/x?a=1");
+    } finally {
+      global.fetch = originalFetch;
+    }
+    assert.ok(
+      requestedUrl.endsWith("/users/..%2F..%2Faccounts%2Fx%3Fa%3D1/profiles"),
+      requestedUrl
+    );
+  });
+
 });

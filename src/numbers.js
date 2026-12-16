@@ -70,7 +70,7 @@ const getAvailableAreaCodes = async (
     const MS = util.getEndpoint("sms");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/number/available/${state}/${rateCenter}/npas`,
+      uri: `${MS}/number/available/${encodeURIComponent(state)}/${encodeURIComponent(rateCenter)}/npas`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -103,7 +103,7 @@ const getAvailableRateCenters = async (
     const MS = util.getEndpoint("sms");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/number/available/${state}/centers`,
+      uri: `${MS}/number/available/${encodeURIComponent(state)}/centers`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -167,7 +167,7 @@ const getNumberDetails = async (
     const MS = util.getEndpoint("sms");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/provision/numbers/number/${phoneNumber}`,
+      uri: `${MS}/provision/numbers/number/${encodeURIComponent(phoneNumber)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -208,7 +208,7 @@ const getProvisionedNumbersByAccount = async (
     const MS = util.getEndpoint("sms");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/provision/numbers/account/${accountUUID}`,
+      uri: `${MS}/provision/numbers/account/${encodeURIComponent(accountUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -223,7 +223,7 @@ const getProvisionedNumbersByAccount = async (
     if (typeof filters === "object" && filters !== null) {
       Object.keys(filters).forEach((filter) => {
         if (filter === "option" && typeof filters[filter] === "string") {
-          requestOptions.uri = `${requestOptions.uri}/${filters.option}`;
+          requestOptions.uri = `${requestOptions.uri}/${encodeURIComponent(filters.option)}`;
           delete filters.option;
         }
       });
@@ -278,7 +278,7 @@ const getProvisionedNumbersByUser = async (
     const MS = util.getEndpoint("sms");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/provision/numbers/user/${userUUID}`,
+      uri: `${MS}/provision/numbers/user/${encodeURIComponent(userUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,

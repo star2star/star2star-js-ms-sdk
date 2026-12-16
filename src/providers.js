@@ -25,7 +25,7 @@ const authorizeProvider = async (
 
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/providers/${providerUUID}/oauth/authorize`,
+      uri: `${MS}/providers/${encodeURIComponent(providerUUID)}/oauth/authorize`,
       headers: {}, // empty object allows us to add the trace headers
       qs: {
         client_id: clientID,
@@ -69,7 +69,7 @@ const getProviderToken = async (
 
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/providers/${providerUUID}/oauth/token`,
+      uri: `${MS}/providers/${encodeURIComponent(providerUUID)}/oauth/token`,
       headers: {
         "Authorization": `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`
@@ -117,12 +117,9 @@ const getProviderUserProfiles = async (
 ) => {
   try {
     const MS = util.getEndpoint("providers");
-
-    console.log('$$$$$ userUUID', userUUID);
-
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/${userUUID}/profiles`,
+      uri: `${MS}/users/${encodeURIComponent(userUUID)}/profiles`,
       headers: {
         "Authorization": `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`
@@ -156,7 +153,7 @@ const getProviderTokenByConnection = async (
 
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/connections/${connectionUUID}/oauth/token`,
+      uri: `${MS}/users/connections/${encodeURIComponent(connectionUUID)}/oauth/token`,
       headers: {
         "Authorization": `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`
@@ -231,7 +228,7 @@ const listUserProviderConnections = async (
 
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/${user_uuid}/connections`,
+      uri: `${MS}/users/${encodeURIComponent(user_uuid)}/connections`,
       headers: {
         "Authorization": `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -277,7 +274,7 @@ const listUsersProviders = async (
 
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/${userUUID}/providers?policy.type=oauth`,
+      uri: `${MS}/users/${encodeURIComponent(userUUID)}/providers?policy.type=oauth`,
       headers: {
         "Authorization": `Bearer ${accessToken}`,
         "Content-type": "application/json",

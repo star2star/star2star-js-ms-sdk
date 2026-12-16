@@ -57,7 +57,7 @@ const cancelWorkflow = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/workflows/${wfTemplateUUID}/instances/${wfIntanceUUID}`,
+      uri: `${MS}/workflows/${encodeURIComponent(wfTemplateUUID)}/instances/${encodeURIComponent(wfIntanceUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -107,7 +107,7 @@ const deleteWorkflowTemplate = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/workflows/${wfTemplateUUID}/${version}`,
+      uri: `${MS}/workflows/${encodeURIComponent(wfTemplateUUID)}/${encodeURIComponent(version)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -165,7 +165,7 @@ const deleteWorkflowTemplate = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/workflows/${wfTemplateUUID}/instances/exec`,
+      uri: `${MS}/workflows/${encodeURIComponent(wfTemplateUUID)}/instances/exec`,
       body: {
         workflow_vars_path: workflowVarsPath,
         response_content_type: responseContentType,
@@ -217,7 +217,7 @@ const getRunningWorkflow = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/workflows/${wfTemplateUUID}/instances/${wfInstanceUUID}`,
+      uri: `${MS}/workflows/${encodeURIComponent(wfTemplateUUID)}/instances/${encodeURIComponent(wfInstanceUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -250,7 +250,7 @@ const getWorkflowGroup = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/groups/${wfGroupUUID}`,
+      uri: `${MS}/groups/${encodeURIComponent(wfGroupUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -287,7 +287,7 @@ const getWorkflowGroupFiltered = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/groups/${wfGroupUUID}/filter`,
+      uri: `${MS}/groups/${encodeURIComponent(wfGroupUUID)}/filter`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -326,7 +326,7 @@ const getWorkflowGroupMaster = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/groups/${wfGroupUUID}/filter/master`,
+      uri: `${MS}/groups/${encodeURIComponent(wfGroupUUID)}/filter/master`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -359,7 +359,7 @@ const getWorkflowGroupData = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/groups/${wfGroupUUID}/filter/data`,
+      uri: `${MS}/groups/${encodeURIComponent(wfGroupUUID)}/filter/data`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -392,7 +392,7 @@ const getWorkflowGroupChildren = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/groups/${wfGroupUUID}/filter/children`,
+      uri: `${MS}/groups/${encodeURIComponent(wfGroupUUID)}/filter/children`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -427,7 +427,7 @@ const getWorkflowGroupChild = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/groups/${wfGroupUUID}/filter/children/${wfChildUUID}`,
+      uri: `${MS}/groups/${encodeURIComponent(wfGroupUUID)}/filter/children/${encodeURIComponent(wfChildUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -464,7 +464,7 @@ const getWfInstanceHistory = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/history/${wfInstanceUUID}/filter`,
+      uri: `${MS}/history/${encodeURIComponent(wfInstanceUUID)}/filter`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -503,7 +503,7 @@ const getWfInstanceWorkflowVars = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/history/${wfInstanceUUID}/filter/workflow_vars`,
+      uri: `${MS}/history/${encodeURIComponent(wfInstanceUUID)}/filter/workflow_vars`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -536,7 +536,7 @@ const getWfInstanceIncomingData = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/history/${wfInstanceUUID}/filter/incoming_data`,
+      uri: `${MS}/history/${encodeURIComponent(wfInstanceUUID)}/filter/incoming_data`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -571,7 +571,7 @@ const getWfInstanceResults = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/history/${wfInstanceUUID}/filter/${transitionUUID}/results`,
+      uri: `${MS}/history/${encodeURIComponent(wfInstanceUUID)}/filter/${encodeURIComponent(transitionUUID)}/results`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -668,7 +668,7 @@ const getWorkflowTemplate = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/workflows/${wfTemplateUUID}`,
+      uri: `${MS}/workflows/${encodeURIComponent(wfTemplateUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -729,7 +729,7 @@ const listRunningWorkflows = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/workflows/${wfTemplateUUID}/instances`,
+      uri: `${MS}/workflows/${encodeURIComponent(wfTemplateUUID)}/instances`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -865,7 +865,7 @@ const modifyWorkflowTemplate = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/workflows/${wfTemplateUUID}`,
+      uri: `${MS}/workflows/${encodeURIComponent(wfTemplateUUID)}`,
       body: body,
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -901,7 +901,7 @@ const startWorkflow = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/workflows/${wfTemplateUUID}/instances`,
+      uri: `${MS}/workflows/${encodeURIComponent(wfTemplateUUID)}/instances`,
       body: body,
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -966,7 +966,7 @@ const startWorkflow = async (
       }
     });
     const MS = util.getEndpoint("workflow");
-    const baseURL = `${MS}/workflows/${workflow_uuid}/instances`;
+    const baseURL = `${MS}/workflows/${encodeURIComponent(workflow_uuid)}/instances`;
     const options = {
       method: "POST",
       headers: {
@@ -1020,7 +1020,7 @@ const updateWorkflowGroup = async (
     const MS = util.getEndpoint("workflow");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/groups/${groupUUID}`,
+      uri: `${MS}/groups/${encodeURIComponent(groupUUID)}`,
       body: {
         status: status,
         data: data

@@ -77,7 +77,7 @@ const createGroup = async (
     const MS = util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/accounts/${body.account_uuid}/user-groups`,
+      uri: `${MS}/accounts/${encodeURIComponent(body.account_uuid)}/user-groups`,
       headers: {
         "Content-type": "application/json",
         Authorization: `Bearer ${accessToken}`,
@@ -87,8 +87,6 @@ const createGroup = async (
       json: true
     };
     util.addRequestTrace(requestOptions, trace);
-
-    console.log("REQ OPTS", requestOptions);
     const response = await request(requestOptions);
     return response;
   } catch(error){
@@ -116,7 +114,7 @@ const getGroup = async (
     const MS = util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/user-groups/${groupUUID}`,
+      uri: `${MS}/user-groups/${encodeURIComponent(groupUUID)}`,
       headers: {
         "Content-type": "application/json",
         Authorization: `Bearer ${accessToken}`,
@@ -164,7 +162,7 @@ const listGroupMembers = async (
     const MS = util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/user-groups/${groupUUID}/users`,
+      uri: `${MS}/user-groups/${encodeURIComponent(groupUUID)}/users`,
       headers: {
         "Content-type": "application/json",
         Authorization: `Bearer ${accessToken}`,
@@ -209,7 +207,7 @@ const deleteGroup = async (
     const MS = util.getEndpoint("auth");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/user-groups/${groupUUID}`,
+      uri: `${MS}/user-groups/${encodeURIComponent(groupUUID)}`,
       headers: {
         "Content-type": "application/json",
         Authorization: `Bearer ${accessToken}`,
@@ -263,7 +261,7 @@ const addMembersToGroup = async (
     const MS = util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/user-groups/${groupUUID}/users`,
+      uri: `${MS}/user-groups/${encodeURIComponent(groupUUID)}/users`,
       body: {
         "users": newMembers
       },
@@ -323,7 +321,7 @@ const deleteGroupMembers = async (
     const MS = util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/user-groups/${groupUUID}/users/remove`,
+      uri: `${MS}/user-groups/${encodeURIComponent(groupUUID)}/users/remove`,
       headers: {
         "Content-type": "application/json",
         Authorization: `Bearer ${accessToken}`,
@@ -373,7 +371,7 @@ const deactivateGroup = async(
     const MS = util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/user-groups/${groupUuid}/deactivate`,
+      uri: `${MS}/user-groups/${encodeURIComponent(groupUuid)}/deactivate`,
       headers: {
         "Content-type": "application/json",
         Authorization: `Bearer ${accessToken}`,
@@ -421,7 +419,7 @@ const reactivateGroup = async (
     const MS = util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/user-groups/${groupUuid}/reactivate`,
+      uri: `${MS}/user-groups/${encodeURIComponent(groupUuid)}/reactivate`,
       headers: {
         "Content-type": "application/json",
         Authorization: `Bearer ${accessToken}`,
@@ -470,7 +468,7 @@ const modifyGroup = async (
     const MS = util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/user-groups/${groupUuid}/modify`,
+      uri: `${MS}/user-groups/${encodeURIComponent(groupUuid)}/modify`,
       headers: {
         "Content-type": "application/json",
         Authorization: `Bearer ${accessToken}`,

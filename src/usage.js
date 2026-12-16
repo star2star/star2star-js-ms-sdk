@@ -66,7 +66,7 @@ const getAccountBillingCycle = async (
     const MS = util.getEndpoint("usage");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/accounts/${accountUUID}/billing_cycle`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/billing_cycle`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -100,7 +100,7 @@ const getUsageReport = async (
     const MS = util.getEndpoint("usage");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/reports/${reportUUID}`,
+      uri: `${MS}/reports/${encodeURIComponent(reportUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -134,7 +134,7 @@ const getUsageTemplate = async (
     const MS = util.getEndpoint("usage");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/reports/templates/${templateUUID}`,
+      uri: `${MS}/reports/templates/${encodeURIComponent(templateUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -224,7 +224,7 @@ const runUsageReport = async (
     const MS = util.getEndpoint("usage");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/reports/templates/${templateUUID}/events/evaluate`,
+      uri: `${MS}/reports/templates/${encodeURIComponent(templateUUID)}/events/evaluate`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",

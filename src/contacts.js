@@ -24,7 +24,7 @@ const createUserContact = async (
 
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/users/${userUuid}/contacts`,
+      uri: `${MS}/users/${encodeURIComponent(userUuid)}/contacts`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -58,7 +58,7 @@ const deleteContact = async (
     const MS = util.getEndpoint("contacts");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/contacts/${contactUUID}`,
+      uri: `${MS}/contacts/${encodeURIComponent(contactUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -106,7 +106,7 @@ const exportContacts = async (
     const MS = util.getEndpoint("contacts");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/${user_uuid}/contacts`,
+      uri: `${MS}/users/${encodeURIComponent(user_uuid)}/contacts`,
       qs: {
         "offset": 0,
         "limit": 999
@@ -143,7 +143,7 @@ const getContact = async (
     const MS = util.getEndpoint("contacts");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/contacts/${contactUUID}`,
+      uri: `${MS}/contacts/${encodeURIComponent(contactUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -183,7 +183,7 @@ const listContacts = async (
     const MS = util.getEndpoint("contacts");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/${user_uuid}/contacts`,
+      uri: `${MS}/users/${encodeURIComponent(user_uuid)}/contacts`,
       qs: {
         offset: offset,
         limit: limit
@@ -227,7 +227,7 @@ const updateContact = async (
     const MS = util.getEndpoint("contacts");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/contacts/${contactUUID}`,
+      uri: `${MS}/contacts/${encodeURIComponent(contactUUID)}`,
       body: body,
       headers: {
         Authorization: `Bearer ${accessToken}`,

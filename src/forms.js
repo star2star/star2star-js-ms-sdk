@@ -131,7 +131,7 @@ const getFormInstance = async (
     const MS = util.getEndpoint("forms");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/forms/${formInstanceUUID}`,
+      uri: `${MS}/forms/${encodeURIComponent(formInstanceUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -171,7 +171,7 @@ const getFormTemplate = async (
     const MS = util.getEndpoint("forms");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/template/${templateUUID}`,
+      uri: `${MS}/template/${encodeURIComponent(templateUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -320,7 +320,7 @@ const listUserFormSubmissions = async (
     const MS = util.getEndpoint("forms");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/forms/${formUUID}/submission`,
+      uri: `${MS}/forms/${encodeURIComponent(formUUID)}/submission`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -364,7 +364,7 @@ const listUserFormSubmissions = async (
     const MS = util.getEndpoint("forms");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/forms/${formUUID}`,
+      uri: `${MS}/forms/${encodeURIComponent(formUUID)}`,
       resolveWithFullResponse: true,
       json: true,
       headers: {
@@ -411,7 +411,7 @@ const listUserFormSubmissions = async (
     const MS = util.getEndpoint("forms");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/template/${templateUUID}`,
+      uri: `${MS}/template/${encodeURIComponent(templateUUID)}`,
       resolveWithFullResponse: true,
       json: true,
       headers: {
@@ -462,7 +462,7 @@ const listUserFormSubmissions = async (
     const MS = util.getEndpoint("forms");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/template/${templateUUID}`,
+      uri: `${MS}/template/${encodeURIComponent(templateUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",

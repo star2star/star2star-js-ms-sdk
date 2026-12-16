@@ -91,7 +91,7 @@ const getMediaFileUrl = async (
 
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/media/${fileUUID}`,
+      uri: `${MS}/media/${encodeURIComponent(fileUUID)}`,
       headers: {
         "Content-type": "application/json",
         Authorization: `Bearer ${accessToken}`,
@@ -130,7 +130,7 @@ const listUserMedia = async (
     const MS = util.getEndpoint("media");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/${user_uuid}/media`,
+      uri: `${MS}/users/${encodeURIComponent(user_uuid)}/media`,
       headers: {
         "Content-type": "application/json",
         Authorization: `Bearer ${accessToken}`,
@@ -168,7 +168,7 @@ const uploadFile = async (
     //console.log(">>>>>", file )
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/users/${user_uuid}/media`,
+      uri: `${MS}/users/${encodeURIComponent(user_uuid)}/media`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -210,7 +210,7 @@ const deleteMedia = async (
 
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/media/${file_id}`,
+      uri: `${MS}/media/${encodeURIComponent(file_id)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -266,7 +266,7 @@ const shareMedia = async (
 
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/media/${file_id}/share`,
+      uri: `${MS}/media/${encodeURIComponent(file_id)}/share`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,

@@ -22,7 +22,7 @@ const activateUserEntitlement = async (
     const MS = Util.getEndpoint("entitlements");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/users/${userUUID}/entitlements/${entitlementUUID}/activate`,
+      uri: `${MS}/users/${encodeURIComponent(userUUID)}/entitlements/${encodeURIComponent(entitlementUUID)}/activate`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -136,7 +136,7 @@ const disableAccountProduct = async (
     const MS = Util.getEndpoint("entitlements");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/accounts/${accountUUID}/disable/products`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/disable/products`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -172,7 +172,7 @@ const disableAccountProductType = async (
     const MS = Util.getEndpoint("entitlements");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/accounts/${accountUUID}/disable/product_types`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/disable/product_types`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -208,7 +208,7 @@ const enableAccountProduct = async (
     const MS = Util.getEndpoint("entitlements");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/accounts/${accountUUID}/disable/products/${productUUID}`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/disable/products/${encodeURIComponent(productUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -243,7 +243,7 @@ const enableAccountProductType = async (
     const MS = Util.getEndpoint("entitlements");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/accounts/${accountUUID}/disable/product_types/${productType}`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/disable/product_types/${encodeURIComponent(productType)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -276,7 +276,7 @@ const getProduct = async (
     const MS = Util.getEndpoint("entitlements");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/products/${productUUID}`,
+      uri: `${MS}/products/${encodeURIComponent(productUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -406,7 +406,7 @@ const getUserEntitlements = async (
     const MS = Util.getEndpoint("entitlements");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/${user_uuid}/entitlements`,
+      uri: `${MS}/users/${encodeURIComponent(user_uuid)}/entitlements`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -501,7 +501,7 @@ const getUserEntitlementsV2 = async (
 
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/${user_uuid}/entitlements`,
+      uri: `${MS}/users/${encodeURIComponent(user_uuid)}/entitlements`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -567,7 +567,7 @@ const listAccountEntitlements = async (
     const MS = Util.getEndpoint("entitlements");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/accounts/${accountUUID}/entitlements`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/entitlements`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -639,7 +639,7 @@ const listAccountDisabledProducts = async (
     const MS = Util.getEndpoint("entitlements");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/accounts/${accountUUID}/disable/products`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/disable/products`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -711,7 +711,7 @@ const listAccountDisabledProductTypes = async (
     const MS = Util.getEndpoint("entitlements");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/accounts/${accountUUID}/disable/product_types`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/disable/product_types`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -777,7 +777,7 @@ const updateProduct = async (
     const MS = Util.getEndpoint("entitlements");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/products/${product_uuid}`,
+      uri: `${MS}/products/${encodeURIComponent(product_uuid)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
