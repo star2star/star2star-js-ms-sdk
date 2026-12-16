@@ -22,7 +22,7 @@ const createIdentity = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/accounts/${accountUUID}/identities`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/identities`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -73,7 +73,7 @@ const modifyIdentity = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/identities/${userUuid}/modify`,
+      uri: `${MS}/identities/${encodeURIComponent(userUuid)}/modify`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -109,7 +109,7 @@ const modifyIdentityProps = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/identities/${userUuid}/properties/modify`,
+      uri: `${MS}/identities/${encodeURIComponent(userUuid)}/properties/modify`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -143,7 +143,7 @@ const deactivateIdentity = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/identities/${userUuid}/deactivate`,
+      uri: `${MS}/identities/${encodeURIComponent(userUuid)}/deactivate`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -197,7 +197,7 @@ const reactivateIdentity = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/identities/${userUuid}/reactivate`,
+      uri: `${MS}/identities/${encodeURIComponent(userUuid)}/reactivate`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -253,7 +253,7 @@ const createAlias = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/identities/${userUuid}/aliases`,
+      uri: `${MS}/identities/${encodeURIComponent(userUuid)}/aliases`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -311,7 +311,7 @@ const updateAliasWithDID = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/identities/${userUuid}/aliases/${did}`,
+      uri: `${MS}/identities/${encodeURIComponent(userUuid)}/aliases/${encodeURIComponent(did)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -358,7 +358,7 @@ const deleteIdentity = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/identities/${userUuid}`,
+      uri: `${MS}/identities/${encodeURIComponent(userUuid)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -407,7 +407,7 @@ const getIdentity = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/identities/${userUuid}`,
+      uri: `${MS}/identities/${encodeURIComponent(userUuid)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -448,7 +448,7 @@ const getIdentityMFA = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/identities/${userUuid}/mfa`,
+      uri: `${MS}/identities/${encodeURIComponent(userUuid)}/mfa`,
       qs: {
         offset: offset,
         limit: limit,
@@ -492,7 +492,7 @@ const updateIdentityMFA = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/identities/${userUUID}/mfa/${type}`,
+      uri: `${MS}/identities/${encodeURIComponent(userUUID)}/mfa/${encodeURIComponent(type)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -532,7 +532,7 @@ const deleteIdentityMFASMS = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/identities/${userUUID}/mfa/SMS`,
+      uri: `${MS}/identities/${encodeURIComponent(userUUID)}/mfa/SMS`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -572,7 +572,7 @@ const initiateIdentityMFASetup = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/identities/${userUUID}/mfa/setup/init`,
+      uri: `${MS}/identities/${encodeURIComponent(userUUID)}/mfa/setup/init`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -613,7 +613,7 @@ const confirmIdentityMFASetup = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/identities/${userUUID}/mfa/setup/confirm`,
+      uri: `${MS}/identities/${encodeURIComponent(userUUID)}/mfa/setup/confirm`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -723,7 +723,7 @@ const getIdentityDetails = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/identities/${user_uuid}?include=alias&include=properties`,
+      uri: `${MS}/identities/${encodeURIComponent(user_uuid)}?include=alias&include=properties`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -762,7 +762,7 @@ const listIdentitiesByAccount = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/accounts/${accountUUID}/identities`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/identities`,
       qs: {
         offset: offset,
         limit: limit,
@@ -813,7 +813,7 @@ const listIdentitiesByAccountOrFilter = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/accounts/${accountUUID}/identities/v2`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/identities/v2`,
       qs: {
         offset: offset,
         limit: limit,
@@ -955,7 +955,7 @@ const resetPassword = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/users/password-tokens/${passwordToken}`,
+      uri: `${MS}/users/password-tokens/${encodeURIComponent(passwordToken)}`,
       body: body,
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -1051,7 +1051,7 @@ const validatePasswordToken = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/password-tokens/${password_token}`,
+      uri: `${MS}/users/password-tokens/${encodeURIComponent(password_token)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1084,7 +1084,7 @@ const deleteAccountPasswordPolicy = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/accounts/${accountUUID}/password_policy`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/password_policy`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1117,7 +1117,7 @@ const getAccountPasswordPolicy = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/accounts/${accountUUID}/password_policy`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/password_policy`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1150,7 +1150,7 @@ const getAccountMFAPolicy = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/accounts/${accountUUID}/mfa`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/mfa`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1221,7 +1221,7 @@ const updateAccountMFAPolicy = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/accounts/${accountUUID}/mfa`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/mfa`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1262,7 +1262,7 @@ const updateAccountPasswordPolicy = async (
     const MS = util.getEndpoint("identity");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/accounts/${accountUUID}/password_policy`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/password_policy`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",

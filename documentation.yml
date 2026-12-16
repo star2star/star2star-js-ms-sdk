@@ -394,6 +394,7 @@ toc:
       - getValueFromObjectTree
       - paginate
       - pendingResource
+      - redactHeaders
       - replaceStaticValues
       - replaceVariables
       - request

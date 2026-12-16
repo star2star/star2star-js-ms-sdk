@@ -21,7 +21,7 @@ const deleteEvent = async (
     const MS = Util.getEndpoint("scheduler");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/events/${eventUUID}`,
+      uri: `${MS}/events/${encodeURIComponent(eventUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -69,7 +69,7 @@ const getEvent = async (
     const MS = Util.getEndpoint("scheduler");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/events/${eventUUID}`,
+      uri: `${MS}/events/${encodeURIComponent(eventUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -101,7 +101,7 @@ const getNextEventInfo = async (
     const MS = Util.getEndpoint("scheduler");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/events/${eventUUID}/next`,
+      uri: `${MS}/events/${encodeURIComponent(eventUUID)}/next`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -297,7 +297,7 @@ const updateEvent = async (
     const MS = Util.getEndpoint("scheduler");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/events/${eventUUID}`,
+      uri: `${MS}/events/${encodeURIComponent(eventUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",

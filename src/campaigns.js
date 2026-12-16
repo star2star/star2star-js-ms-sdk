@@ -25,7 +25,7 @@ const assignToSMSCampaign = async (
     const MS = util.getEndpoint("campaigns");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/10dlc/customers/${accountUUID}/campaigns/${campaignId}/numbers/assign`,
+      uri: `${MS}/10dlc/customers/${encodeURIComponent(accountUUID)}/campaigns/${encodeURIComponent(campaignId)}/numbers/assign`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -216,7 +216,7 @@ const createCampaign = async (
     const MS = util.getEndpoint("campaigns");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/10dlc/customers/${accountUUID}/campaigns`,
+      uri: `${MS}/10dlc/customers/${encodeURIComponent(accountUUID)}/campaigns`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -279,7 +279,7 @@ const deleteBrand = async (
     const MS = util.getEndpoint("campaigns");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/10dlc/customers/${accountUUID}`,
+      uri: `${MS}/10dlc/customers/${encodeURIComponent(accountUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -314,7 +314,7 @@ const deleteCampaign = async (
     const MS = util.getEndpoint("campaigns");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/10dlc/customers/${accountUUID}/campaigns/${campaignId}`,
+      uri: `${MS}/10dlc/customers/${encodeURIComponent(accountUUID)}/campaigns/${encodeURIComponent(campaignId)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -347,7 +347,7 @@ const getBrand = async (
     const MS = util.getEndpoint("campaigns");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/10dlc/customers/${accountUUID}`,
+      uri: `${MS}/10dlc/customers/${encodeURIComponent(accountUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -380,7 +380,7 @@ const getBrandUseCases = async (
     const MS = util.getEndpoint("campaigns");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/10dlc/customers/${accountUUID}/usecases`,
+      uri: `${MS}/10dlc/customers/${encodeURIComponent(accountUUID)}/usecases`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -415,7 +415,7 @@ const getCampaign = async (
     const MS = util.getEndpoint("campaigns");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/10dlc/customers/${accountUUID}/campaigns/${campaignId}`,
+      uri: `${MS}/10dlc/customers/${encodeURIComponent(accountUUID)}/campaigns/${encodeURIComponent(campaignId)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -479,7 +479,7 @@ const listCampaigns = async (
     const MS = util.getEndpoint("campaigns");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/10dlc/customers/${accountUUID}/campaigns`,
+      uri: `${MS}/10dlc/customers/${encodeURIComponent(accountUUID)}/campaigns`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -516,7 +516,7 @@ const removeFromSMSCampaign = async (
     const MS = util.getEndpoint("campaigns");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/10dlc/customers/${accountUUID}/campaigns/${campaignId}/numbers/unassign`,
+      uri: `${MS}/10dlc/customers/${encodeURIComponent(accountUUID)}/campaigns/${encodeURIComponent(campaignId)}/numbers/unassign`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -610,7 +610,7 @@ const updateCampaign = async (
     const MS = util.getEndpoint("campaigns");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/10dlc/customers/${accountUUID}/campaigns/${campaignId}`,
+      uri: `${MS}/10dlc/customers/${encodeURIComponent(accountUUID)}/campaigns/${encodeURIComponent(campaignId)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,

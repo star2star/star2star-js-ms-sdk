@@ -111,7 +111,7 @@ const runReport = async (
     const MS = util.getEndpoint("activity");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/report/${templateUuid}`,
+      uri: `${MS}/report/${encodeURIComponent(templateUuid)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -388,7 +388,7 @@ const runReport = async (
     const MS = util.getEndpoint("activity");
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/report/template/${template_uuid}`,
+      uri: `${MS}/report/template/${encodeURIComponent(template_uuid)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -423,7 +423,7 @@ const runReport = async (
     const MS = util.getEndpoint("activity");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/report/template/${template_uuid}`,
+      uri: `${MS}/report/template/${encodeURIComponent(template_uuid)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -470,7 +470,7 @@ const getActivity = async (
     const MS = util.getEndpoint("activity");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/activity/${activity_uuid}`,
+      uri: `${MS}/activity/${encodeURIComponent(activity_uuid)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",

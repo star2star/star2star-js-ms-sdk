@@ -123,7 +123,7 @@ const getChannel = async (
 
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/channels/${channelUUID}`,
+      uri: `${MS}/channels/${encodeURIComponent(channelUUID)}`,
       headers: {
         "Content-type": "application/json",
         Authorization: `Bearer ${access_token}`,
@@ -157,7 +157,7 @@ const deleteChannel = async (
 
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/channels/${channelUUID}`,
+      uri: `${MS}/channels/${encodeURIComponent(channelUUID)}`,
       headers: {
         "Content-type": "application/json",
         Authorization: `Bearer ${access_token}`,
@@ -193,7 +193,7 @@ const updateChannelInfo = async (
 
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/channels/${channelUUID}/info`,
+      uri: `${MS}/channels/${encodeURIComponent(channelUUID)}/info`,
       body: info,
       headers: {
         "Content-type": "application/json",
@@ -231,7 +231,7 @@ const updateChannelMeta = async (
     //console.log('mmmmmmm', meta)
     const requestOptions = {
       method: "PUT",
-      uri: `${MS}/channels/${channelUUID}/meta`,
+      uri: `${MS}/channels/${encodeURIComponent(channelUUID)}/meta`,
       body: meta,
       headers: {
         "Content-type": "application/json",
@@ -267,7 +267,7 @@ const getChannelMembers = async (
     //console.log('mmmmmmm', meta)
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/channels/${channelUUID}/members`,
+      uri: `${MS}/channels/${encodeURIComponent(channelUUID)}/members`,
       headers: {
         "Content-type": "application/json",
         Authorization: `Bearer ${access_token}`,
@@ -304,7 +304,7 @@ const addMember = async (
     //console.log('mmmmmmm', meta)
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/channels/${channelUUID}/members`,
+      uri: `${MS}/channels/${encodeURIComponent(channelUUID)}/members`,
       body: memberData,
       headers: {
         "Content-type": "application/json",
@@ -342,7 +342,7 @@ const deleteMember = async (
     //console.log('mmmmmmm', meta)
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/channels/${channelUUID}/members/${memberUUID}`,
+      uri: `${MS}/channels/${encodeURIComponent(channelUUID)}/members/${encodeURIComponent(memberUUID)}`,
       headers: {
         "Content-type": "application/json",
         Authorization: `Bearer ${access_token}`,
@@ -379,7 +379,7 @@ const getMessages = async (
     //console.log('mmmmmmm', meta)
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/channels/${channelUUID}/messages`,
+      uri: `${MS}/channels/${encodeURIComponent(channelUUID)}/messages`,
       qs: {
         max: max
       },
@@ -429,7 +429,7 @@ const sendMessage = async (
 
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/channels/${channelUUID}/messages`,
+      uri: `${MS}/channels/${encodeURIComponent(channelUUID)}/messages`,
       body: b,
       headers: {
         "Content-type": "application/json",
@@ -501,7 +501,7 @@ const sendMessageToChannel = async (
     const MS = util.getEndpoint("chat");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/channels/${channelUUID}/messages`,
+      uri: `${MS}/channels/${encodeURIComponent(channelUUID)}/messages`,
       headers: {
         "Content-type": "application/json",
         "Authorization": `Bearer ${accessToken}`,

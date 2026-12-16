@@ -28,7 +28,7 @@ const createUserProperty = async (
   
       const requestOptions = {
         "method": "POST",
-        "uri": `${MS}/users/${userUUID}/properties`,
+        "uri": `${MS}/users/${encodeURIComponent(userUUID)}/properties`,
         "headers": {
             "Authorization": `Bearer ${accessToken}`,
             "Content-type": "application/json",
@@ -72,7 +72,7 @@ const listUserProperties = async (
 
     const requestOptions = {
       "method": "GET",
-      "uri": `${MS}/users/${userUUID}/properties`,
+      "uri": `${MS}/users/${encodeURIComponent(userUUID)}/properties`,
       "headers": {
         "Authorization": `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -109,7 +109,7 @@ const updateProperty = async (
   
       const requestOptions = {
         "method": "PUT",
-        "uri": `${MS}/context/properties/${propertyUUID}`,
+        "uri": `${MS}/context/properties/${encodeURIComponent(propertyUUID)}`,
         "headers": {
             "Authorization": `Bearer ${accessToken}`,
             "Content-type": "application/json",

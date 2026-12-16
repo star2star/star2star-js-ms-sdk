@@ -24,7 +24,7 @@ const assignPolicyToClientApp = async (
     const MS = Util.getEndpoint("oauth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/clients/${clientUUID}/policy`,
+      uri: `${MS}/clients/${encodeURIComponent(clientUUID)}/policy`,
       body: {
         uuid: policyUUID
       },
@@ -463,7 +463,7 @@ const scopeClientApp = async (
     const MS = Util.getEndpoint("oauth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/clients/${clientUUID}/scopes`,
+      uri: `${MS}/clients/${encodeURIComponent(clientUUID)}/scopes`,
       body: {
         scope: scope
       },

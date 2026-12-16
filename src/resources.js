@@ -23,7 +23,7 @@ const addRelationshipsToRow = async (
     const MS = util.getEndpoint("resources");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/relation/${rowUUID}/add`,
+      uri: `${MS}/relation/${encodeURIComponent(rowUUID)}/add`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -61,7 +61,7 @@ const addRowToInstance = async (
     const MS = util.getEndpoint("resources");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/instance/${instanceUUID}/row`,
+      uri: `${MS}/instance/${encodeURIComponent(instanceUUID)}/row`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -100,7 +100,7 @@ const deleteResourceInstanceRow = async (
     const MS = util.getEndpoint("resources");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/instance/${instance_uuid}/row/${row_id}`,
+      uri: `${MS}/instance/${encodeURIComponent(instance_uuid)}/row/${encodeURIComponent(row_id)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -152,7 +152,7 @@ const getResourceInstance = async (
     const MS = util.getEndpoint("resources");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/instance/${listResponse?.items?.[0]?.uuid}`,
+      uri: `${MS}/instance/${encodeURIComponent(listResponse?.items?.[0]?.uuid)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -216,7 +216,7 @@ const getResourceInstanceByUUID = async (
     const MS = util.getEndpoint("resources");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/instance/${instanceUUID}`,
+      uri: `${MS}/instance/${encodeURIComponent(instanceUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -275,7 +275,7 @@ const getResourceInstanceRow = async (
     const MS = util.getEndpoint("resources");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/instance/${instance_uuid}/row/${row_id}`,
+      uri: `${MS}/instance/${encodeURIComponent(instance_uuid)}/row/${encodeURIComponent(row_id)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -374,7 +374,7 @@ const registerAccountTemplate = async (
     };
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/account/${account_uuid}/register`,
+      uri: `${MS}/account/${encodeURIComponent(account_uuid)}/register`,
       body: body,
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -420,7 +420,7 @@ const registerUserTemplate = async (
     };
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/user/${user_uuid}/register`,
+      uri: `${MS}/user/${encodeURIComponent(user_uuid)}/register`,
       body: body,
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -509,7 +509,7 @@ const searchResourceInstance = async (
     const MS = util.getEndpoint("resources");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/instance/${resourceUUID}/search`,
+      uri: `${MS}/instance/${encodeURIComponent(resourceUUID)}/search`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",

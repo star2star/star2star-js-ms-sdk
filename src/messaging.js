@@ -23,7 +23,7 @@ const getConversation = async (
     const MS = util.getEndpoint("Messaging");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/users/${userUuid}/conversations`,
+      uri: `${MS}/users/${encodeURIComponent(userUuid)}/conversations`,
       body: {
         "phone_numbers": [toPhoneNumber],
         "name": toPhoneNumber
@@ -62,7 +62,7 @@ const retrieveConversation = async (
     const MS = util.getEndpoint("Messaging");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/conversations/${conversationUuid}`,
+      uri: `${MS}/conversations/${encodeURIComponent(conversationUuid)}`,
       qs: {
       },
       headers: {
@@ -103,7 +103,7 @@ const deleteConversation = async (
     const MS = util.getEndpoint("Messaging");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/conversations/${conversation_uuid}`,
+      uri: `${MS}/conversations/${encodeURIComponent(conversation_uuid)}`,
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${accessToken}`,
@@ -182,7 +182,7 @@ const getConversationUuid = async (
     const MS = util.getEndpoint("Messaging");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/users/${userUuid}/conversations`,
+      uri: `${MS}/users/${encodeURIComponent(userUuid)}/conversations`,
       body: {
         phone_numbers: [toPhoneNumber]
       },
@@ -233,7 +233,7 @@ const sendMessage = async (
     const MS = util.getEndpoint("Messaging");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/users/${userUUID}/messages`,
+      uri: `${MS}/users/${encodeURIComponent(userUUID)}/messages`,
       body: objectBody,
       headers: {
         "Content-Type": "application/json",
@@ -285,7 +285,7 @@ const sendSMSMessage = async (
     const MS = util.getEndpoint("Messaging");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/users/${userUuid}/messages`,
+      uri: `${MS}/users/${encodeURIComponent(userUuid)}/messages`,
       body: objectBody,
       headers: {
         "Content-Type": "application/json",
@@ -359,7 +359,7 @@ const retrieveConversations = async (
 
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/${userUUID}/conversations`,
+      uri: `${MS}/users/${encodeURIComponent(userUUID)}/conversations`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -417,7 +417,7 @@ const retrieveMessages = async (
     const MS = util.getEndpoint("messaging");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/conversations/${conversationUUID}/messages`,
+      uri: `${MS}/conversations/${encodeURIComponent(conversationUUID)}/messages`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -452,7 +452,7 @@ const getSMSNumber = async (accessToken, userUuid, trace = {}) => {
 
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/identities/${userUuid}?include=alias`,
+      uri: `${MS}/identities/${encodeURIComponent(userUuid)}?include=alias`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -568,7 +568,7 @@ const markAllConversationMessagesRead = async (
     const MS = util.getEndpoint("messaging");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/conversations/${conversationUUID}/messages/modify`,
+      uri: `${MS}/conversations/${encodeURIComponent(conversationUUID)}/messages/modify`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -606,7 +606,7 @@ const deleteMessage = async (
     const MS = util.getEndpoint("Messaging");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/messages/${message_uuid}`,
+      uri: `${MS}/messages/${encodeURIComponent(message_uuid)}`,
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${accessToken}`,
@@ -707,7 +707,7 @@ const snoozeUnsnoozeConversation = async (
     const MS = util.getEndpoint("messaging");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/conversations/${conversationUUID}/modify`,
+      uri: `${MS}/conversations/${encodeURIComponent(conversationUUID)}/modify`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,
@@ -745,7 +745,7 @@ const archiveUnarchiveConversation = async (
     const MS = util.getEndpoint("messaging");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/conversations/${conversationUUID}/context/modify`,
+      uri: `${MS}/conversations/${encodeURIComponent(conversationUUID)}/context/modify`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "x-api-version": `${util.getVersion()}`,

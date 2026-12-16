@@ -21,7 +21,7 @@ const activateRole = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/roles/${roleUUID}/activate`,
+      uri: `${MS}/roles/${encodeURIComponent(roleUUID)}/activate`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -70,7 +70,7 @@ const addResourcesToGroup = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/resource-groups/${resourceGroup}/resources`,
+      uri: `${MS}/resource-groups/${encodeURIComponent(resourceGroup)}/resources`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -119,7 +119,7 @@ const addUsersToGroup = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/user-groups/${userGroupUUID}/users`,
+      uri: `${MS}/user-groups/${encodeURIComponent(userGroupUUID)}/users`,
       body: {
         users: users,
       },
@@ -172,7 +172,7 @@ const assignPermissionsToRole = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/roles/${roleUUID}/permissions`,
+      uri: `${MS}/roles/${encodeURIComponent(roleUUID)}/permissions`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -229,7 +229,7 @@ const assignRolesToUserGroup = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/user-groups/${userGroupUUID}/roles`,
+      uri: `${MS}/user-groups/${encodeURIComponent(userGroupUUID)}/roles`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -290,7 +290,7 @@ const assignScopedRoleToUserGroup = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/user-groups/${userGroupUUID}/role/scopes`,
+      uri: `${MS}/user-groups/${encodeURIComponent(userGroupUUID)}/role/scopes`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -350,7 +350,7 @@ const authorizeUserByAccount = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/users/${userUUID}/authorize`,
+      uri: `${MS}/users/${encodeURIComponent(userUUID)}/authorize`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -431,7 +431,7 @@ const createApplicationResourceGroup = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/applications/${applicationUUID}/resource-groups`,
+      uri: `${MS}/applications/${encodeURIComponent(applicationUUID)}/resource-groups`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -486,7 +486,7 @@ const createUserGroup = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/accounts/${accountUUID}/user-groups`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/user-groups`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -537,7 +537,7 @@ const createRole = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/accounts/${accountUUID}/roles`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/roles`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -586,7 +586,7 @@ const deactivateRole = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/roles/${roleUUID}/deactivate`,
+      uri: `${MS}/roles/${encodeURIComponent(roleUUID)}/deactivate`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -635,7 +635,7 @@ const deletePermissionFromRole = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/roles/${roleUUID}/permissions/${permissionUUID}`,
+      uri: `${MS}/roles/${encodeURIComponent(roleUUID)}/permissions/${encodeURIComponent(permissionUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -689,7 +689,7 @@ const deleteRole = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/roles/${roleUUID}`,
+      uri: `${MS}/roles/${encodeURIComponent(roleUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -738,7 +738,7 @@ const deleteRoleFromUserGroup = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/user-groups/${userGroupUUID}/roles/${roleUUID}`,
+      uri: `${MS}/user-groups/${encodeURIComponent(userGroupUUID)}/roles/${encodeURIComponent(roleUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -792,7 +792,7 @@ const deleteUserGroup = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/user-groups/${userGroupUUID}`,
+      uri: `${MS}/user-groups/${encodeURIComponent(userGroupUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -846,7 +846,7 @@ const getAccountDefaultGroups = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/accounts/${accountUUID}/user-groups`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/user-groups`,
       qs: {
         default: "true",
       },
@@ -911,7 +911,7 @@ const getApplicationResourceGroups = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/applications/${applicationUUID}/resource-groups`,
+      uri: `${MS}/applications/${encodeURIComponent(applicationUUID)}/resource-groups`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -958,7 +958,7 @@ const getApplicationDefaultResourceGroups = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/applications/${applicationUUID}/resource-groups`,
+      uri: `${MS}/applications/${encodeURIComponent(applicationUUID)}/resource-groups`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -996,7 +996,7 @@ const getApplicationDefaultUserGroups = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/applications/${applicationUUID}/user-groups`,
+      uri: `${MS}/applications/${encodeURIComponent(applicationUUID)}/user-groups`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1134,7 +1134,7 @@ const getRole = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/roles/${roleUUID}`,
+      uri: `${MS}/roles/${encodeURIComponent(roleUUID)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1175,7 +1175,7 @@ const getUserGroupMembers = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/user-groups/${groupUUID}/users`,
+      uri: `${MS}/user-groups/${encodeURIComponent(groupUUID)}/users`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1227,7 +1227,7 @@ const listAccessByGroups = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/resources/${resourceUUID}/user-groups/access`,
+      uri: `${MS}/resources/${encodeURIComponent(resourceUUID)}/user-groups/access`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1260,7 +1260,7 @@ const listAccessByPermissions = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/resources/${resourceUUID}/permissions/access`,
+      uri: `${MS}/resources/${encodeURIComponent(resourceUUID)}/permissions/access`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1299,7 +1299,7 @@ const listAccountUserGroups = async function (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/accounts/${accountUUID}/user-groups`,
+      uri: `${MS}/accounts/${encodeURIComponent(accountUUID)}/user-groups`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1343,7 +1343,7 @@ const listUserGroupRoles = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/user-groups/${userGroupUUID}/roles`,
+      uri: `${MS}/user-groups/${encodeURIComponent(userGroupUUID)}/roles`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1430,7 +1430,7 @@ const listPermissionRoles = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/permissions/${permissionUUID}/roles`,
+      uri: `${MS}/permissions/${encodeURIComponent(permissionUUID)}/roles`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1521,7 +1521,7 @@ const listRolesForUser = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/users/${user_uuid}/roles`,
+      uri: `${MS}/users/${encodeURIComponent(user_uuid)}/roles`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1565,7 +1565,7 @@ const listRoleUserGroups = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/roles/${roleUUID}/user-groups`,
+      uri: `${MS}/roles/${encodeURIComponent(roleUUID)}/user-groups`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1606,7 +1606,7 @@ const listRolePermissions = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/roles/${roleUUID}/permissions`,
+      uri: `${MS}/roles/${encodeURIComponent(roleUUID)}/permissions`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1693,7 +1693,7 @@ const modifyRole = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/roles/${roleUUID}/modify`,
+      uri: `${MS}/roles/${encodeURIComponent(roleUUID)}/modify`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1744,7 +1744,7 @@ const modifyUserGroup = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/user-groups/${groupUUID}/modify`,
+      uri: `${MS}/user-groups/${encodeURIComponent(groupUUID)}/modify`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1795,7 +1795,7 @@ const removeResourceFromGroup = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/resource-groups/${resourceGroup}/resources/remove`,
+      uri: `${MS}/resource-groups/${encodeURIComponent(resourceGroup)}/resources/remove`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
@@ -1844,7 +1844,7 @@ const removeUsersFromGroup = async (
     const MS = Util.getEndpoint("auth");
     const requestOptions = {
       method: "POST",
-      uri: `${MS}/user-groups/${userGroupUUID}/users/remove`,
+      uri: `${MS}/user-groups/${encodeURIComponent(userGroupUUID)}/users/remove`,
       body: {
         users: users,
       },

@@ -23,7 +23,7 @@ const listShortUrls = async (
     const MS = util.getEndpoint("shorturls");
     const requestOptions = {
       method: "GET",
-      uri: `${MS}/shorturls?user_uuid=${userUuid}`,
+      uri: `${MS}/shorturls?user_uuid=${encodeURIComponent(userUuid)}`,
       qs: options,
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -112,7 +112,7 @@ const deleteShortCode = async (
     //console.log('bbbbbbbb', b)
     const requestOptions = {
       method: "DELETE",
-      uri: `${MS}/shorturls/${short_code}`,
+      uri: `${MS}/shorturls/${encodeURIComponent(short_code)}`,
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-type": "application/json",
