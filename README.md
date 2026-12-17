@@ -81,7 +81,14 @@ npm run build   # compiles src/ to lib/ and regenerates the documentation pages
 
 ## Changelog
 
-### 4.18.3
+### 4.18.4
+
+**Breaking for callers that relied on default scopes:**
+
+- `Oauth.getAccessToken` and `Oauth.getClientToken` no longer send `scope=default` when you omit the `scope` argument. No scope is sent, and the oauth service applies its own default. Pass a scope explicitly if you need one.
+- `Oauth.scopeClientApp` no longer defaults to `["default"]`. The `scope` argument is required and must be a non-empty array of scope names; otherwise it throws a 400 error without sending a request.
+
+Other changes:
 
 - Security: every value interpolated into a request URL is now URL-encoded, so caller-supplied IDs cannot change which endpoint a request reaches. See [Path parameters](#path-parameters).
 - Security: bearer and basic tokens are no longer written to logs or included in polling timeout errors. Added `Util.redactHeaders`.
