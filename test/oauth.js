@@ -39,7 +39,7 @@ describe("Oauth MS Unit Test Suite", function () {
         process.env.BASIC_TOKEN,
         process.env.EMAIL,
         process.env.PASSWORD,
-        "default",
+        undefined, //scope
         v4() //x-device-id
       );
       accessToken = oauthData.access_token;
@@ -61,7 +61,7 @@ describe("Oauth MS Unit Test Suite", function () {
         process.env.BASIC_TOKEN,
         process.env.EMAIL,
         process.env.PASSWORD,
-        "default",
+        undefined, //scope
         v4() //x-device-id
       );
       assert.ok(
@@ -288,6 +288,73 @@ describe("Oauth MS Unit Test Suite", function () {
       return response;
     }, "List Access Tokens after Invalidation")
   );
+
+  describe("token request scope handling", function () {
+    const captureTokenRequestBody = async (fn, ...args) => {
+      const originalFetch = global.fetch;
+      let sentBody;
+      global.fetch = async (input, init) => {
+        sentBody = init.body.toString();
+        return {
+          ok: true,
+          status: 200,
+          redirected: false,
+          headers: { get: () => "application/json" },
+          json: async () => ({ access_token: "t", token_type: "bearer" }),
+          text: async () => "",
+        };
+      };
+      try {
+        await s2sMS.Oauth[fn](...args);
+      } finally {
+        global.fetch = originalFetch;
+      }
+      return new URLSearchParams(sentBody);
+    };
+
+    it("getClientToken does not send a scope when none is provided", async function () {
+      const params = await captureTokenRequestBody("getClientToken", "basic");
+      assert.strictEqual(params.get("grant_type"), "client_credentials");
+      assert.strictEqual(params.has("scope"), false, params.toString());
+    });
+
+    it("getClientToken sends the scope when one is provided", async function () {
+      const params = await captureTokenRequestBody("getClientToken", "basic", {}, "lambda");
+      assert.strictEqual(params.get("scope"), "lambda");
+    });
+
+    it("getAccessToken does not send a scope when none is provided", async function () {
+      const params = await captureTokenRequestBody("getAccessToken", "basic", "a@b.c", "pw");
+      assert.strictEqual(params.get("grant_type"), "password");
+      assert.strictEqual(params.has("scope"), false, params.toString());
+      assert.strictEqual(params.get("email"), "a@b.c");
+    });
+
+    it("scopeClientApp rejects a missing or invalid scope without sending a request", async function () {
+      const originalFetch = global.fetch;
+      let called = false;
+      global.fetch = async () => {
+        called = true;
+        throw new Error("fetch should not be called");
+      };
+      try {
+        for (const bad of [undefined, [], [""], "default", [1]]) {
+          await assert.rejects(
+            s2sMS.Oauth.scopeClientApp("token", "uuid", bad),
+            (e) => e.code === 400
+          );
+        }
+      } finally {
+        global.fetch = originalFetch;
+      }
+      assert.strictEqual(called, false);
+    });
+
+    it("getAccessToken sends the scope when one is provided", async function () {
+      const params = await captureTokenRequestBody("getAccessToken", "basic", "a@b.c", "pw", "lambda");
+      assert.strictEqual(params.get("scope"), "lambda");
+    });
+  });
 
   // template
   // it("change me", mochaAsync(async () => {

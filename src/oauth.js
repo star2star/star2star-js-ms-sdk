@@ -149,7 +149,7 @@ const generateBasicToken = (
  * @param {string} [oauthToken="null oauth token"] - token for authentication to cpaas oauth system
  * @param {string} [email="null email"] - email address for a star2star account
  * @param {string} [pwd="null pwd"] - password for that account
- * @param {string} [scope="default"] - access token scopes
+ * @param {string} [scope=undefined] - optional access token scope. When not set, no scope is sent and the oauth service applies its default
  * @param {string} [deviceId = undefined] - unique identifier
  * @param {object} [trace = {}] - optional microservice lifecycle trace headers
  * @returns {Promise<object>} - Promise resolving to an oauth token data object
@@ -158,7 +158,7 @@ const getAccessToken = async (
   oauthToken = "null oauth token",
   email = "null email",
   pwd = "null pwd",
-  scope = "default",
+  scope = undefined,
   deviceId = v4(),
   trace = {}
 ) => {
@@ -176,13 +176,16 @@ const getAccessToken = async (
       },
       form: {
         grant_type: "password",
-        scope: scope,
         email: email,
         password: pwd
       },
       json: true
       // resolveWithFullResponse: true
     };
+    // only send scope when one was provided. form values are stringified, so undefined would be sent as "undefined"
+    if (typeof scope !== "undefined" && scope !== null) {
+      requestOptions.form.scope = scope;
+    }
     Util.addRequestTrace(requestOptions, trace);
     const response =  await request(requestOptions);
     return response;
@@ -196,9 +199,10 @@ const getAccessToken = async (
  * @description This function will call the oauth microservice with the basic token you passed in.
  * @param {string} [basicToken="null basic token"] - token for authentication to cpaas oauth system
  * @param {object} [trace = {}] - optional microservice lifecycle trace headers
+ * @param {string} [scope=undefined] - optional access token scope. When not set, no scope is sent and the oauth service applies the client's configured scopes
  * @returns {Promise<object>} - Promise resolving to an oauth token data object
  */
-const getClientToken = async (basicToken = "null basic token", trace = {}, scope = "default") => {
+const getClientToken = async (basicToken = "null basic token", trace = {}, scope = undefined) => {
   try {
     const MS = Util.getAuthHost();
     const VERSION = Util.getVersion();
@@ -211,12 +215,15 @@ const getClientToken = async (basicToken = "null basic token", trace = {}, scope
         "Content-type": "application/x-www-form-urlencoded"
       },
       form: {
-        grant_type: "client_credentials",
-        scope: scope
+        grant_type: "client_credentials"
       },
       json: true
       // resolveWithFullResponse: true
     };
+    // only send scope when one was provided. form values are stringified, so undefined would be sent as "undefined"
+    if (typeof scope !== "undefined" && scope !== null) {
+      requestOptions.form.scope = scope;
+    }
     Util.addRequestTrace(requestOptions, trace);
     const response = request(requestOptions);
     return response;
@@ -449,17 +456,27 @@ const refreshAccessToken = async (
  * @description This function will restrict the client token to specific microservices
  * @param {string} [accessToken="null accessToken"] - cpaas access token
  * @param {string} [clientUUID="null clientUUID"] - client uuid (obtained when creating using createClientApp()
- * @param {string} [scope=["default"]] - array of microservices the token should be able to access
+ * @param {Array<string>} scope - required non-empty array of scope names the client token should be able to access. There is no default.
  * @param {object} [trace={}] - optional trace headers for debugging.
  * @returns {Promise} - promise resolving to a request status message.
  */
 const scopeClientApp = async (
   accessToken = "null accessToken",
   clientUUID = "null clientUUID",
-  scope = ["default"],
+  scope = undefined,
   trace = {}
 ) => {
   try {
+    if (
+      !Array.isArray(scope) ||
+      scope.length === 0 ||
+      !scope.every((s) => typeof s === "string" && s.length > 0)
+    ) {
+      throw {
+        code: 400,
+        message: "scope must be a non-empty array of scope names",
+      };
+    }
     const MS = Util.getEndpoint("oauth");
     const requestOptions = {
       method: "POST",
